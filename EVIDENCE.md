@@ -1,6 +1,6 @@
 # Verification evidence
 
-Status: locally verified on 2026-08-01; not yet published or remotely verified.
+Status: published and independently rerun by GitHub Actions on 2026-08-01.
 
 ## Environment
 
@@ -22,6 +22,7 @@ Status: locally verified on 2026-08-01; not yet published or remotely verified.
 | `pytest -q` on PostgreSQL | 7 passed, no warnings |
 | `docker compose config --quiet` | pass |
 | `docker compose up --build -d --wait` | API healthy; PostgreSQL healthy |
+| GitHub Actions PostgreSQL verification | pass, run `30707735263` |
 
 The black-box container smoke produced these HTTP outcomes:
 
@@ -40,12 +41,13 @@ The black-box container smoke produced these HTTP outcomes:
 Container logs independently showed the PostgreSQL Alembic upgrade to
 `0001_job_runs` before Uvicorn started.
 
-The prepared CI workflow grants only read access to repository contents, cancels
-superseded runs, and caps verification at ten minutes.
+The CI workflow grants only read access to repository contents, cancels superseded
+runs, and caps verification at ten minutes. The first public run passed every step
+in 55 seconds: [GitHub Actions run 30707735263](https://github.com/Rahul-ai-dev/fastapi-delivery-worker-lab/actions/runs/30707735263).
 
 ## Truth boundary
 
 This is newly built first-party engineering proof. It is not paid-client work,
 production certification, a customer case study, or evidence of revenue. The
-prepared GitHub Actions workflow has not run remotely until the repository is
-published.
+repository and its passing workflow are public; that still does not turn this
+reference into buyer work or production certification.
