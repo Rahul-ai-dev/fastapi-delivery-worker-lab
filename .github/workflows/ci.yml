@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: delivery_lab_test
+          POSTGRES_USER: delivery_lab
+          POSTGRES_PASSWORD: delivery_lab
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U delivery_lab -d delivery_lab_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://delivery_lab:delivery_lab@localhost:5432/delivery_lab_test
+      TEST_DATABASE_URL: postgresql+psycopg://delivery_lab:delivery_lab@localhost:5432/delivery_lab_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pip-audit . --strict
+      - run: ruff check .
+      - run: mypy app tests
+      - run: alembic upgrade head
+      - run: pytest -q

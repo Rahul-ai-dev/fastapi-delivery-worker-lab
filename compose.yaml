@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: delivery_lab_test
+      POSTGRES_USER: delivery_lab
+      POSTGRES_PASSWORD: delivery_lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U delivery_lab -d delivery_lab_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - delivery_lab_data:/var/lib/postgresql/data
+    ports:
+      - "54329:5432"
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://delivery_lab:delivery_lab@postgres:5432/delivery_lab_test
+      SOURCE_REVISION: local-compose
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+volumes:
+  delivery_lab_data:
