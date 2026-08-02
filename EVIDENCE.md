@@ -51,3 +51,7 @@ This is newly built first-party engineering proof. It is not paid-client work,
 production certification, a customer case study, or evidence of revenue. The
 repository and its passing workflow are public; that still does not turn this
 reference into buyer work or production certification.
+
+The evidence proves a one-time completion token checked together with run state. It
+does not prove token expiry, renewal, worker takeover, heartbeats, generation fencing,
+or stale-worker recovery.

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fastapi-delivery-worker-lab"
 version = "0.1.0"
-description = "Lease-fenced, idempotent FastAPI job-delivery reference"
+description = "Token-checked, idempotent FastAPI job-delivery reference"
 requires-python = ">=3.11"
 dependencies = [
   "alembic>=1.16,<2",

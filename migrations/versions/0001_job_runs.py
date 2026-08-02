@@ -1,4 +1,4 @@
-"""Create lease-fenced job runs.
+"""Create token-guarded job runs.
 
 Revision ID: 0001_job_runs
 Revises:

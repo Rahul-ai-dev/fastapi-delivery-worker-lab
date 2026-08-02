@@ -6,9 +6,9 @@ This repository is an educational reliability reference, not a hosted service or
 production deployment. It contains no valid production credentials, customer data,
 or private infrastructure endpoints.
 
-Security-relevant issues include bypassing the lease fence, exposing a raw lease
-token after the winning claim, cross-tenant idempotency collisions, unsafe migration
-behavior, or a vulnerable runtime dependency.
+Security-relevant issues include bypassing the completion token-and-state guard,
+exposing a raw completion token after the winning claim, cross-tenant idempotency
+collisions, unsafe migration behavior, or a vulnerable runtime dependency.
 
 ## Reporting
 
